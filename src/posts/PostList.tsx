@@ -32,6 +32,7 @@ import {
 } from 'react-admin';
 
 import ResetViewsButton from './ResetViewsButton';
+import { AdvancedFilterBuilder } from './AdvancedFilterBuilder';
 
 export const PostIcon = BookIcon;
 
@@ -81,13 +82,16 @@ const PostListMobile = () => (
         exporter={exporter}
         actions={postListMobileActions}
     >
-        <SimpleList
-            primaryText={record => record.title}
-            secondaryText={record => `${record.views} views`}
-            tertiaryText={record =>
-                new Date(record.published_at).toLocaleDateString()
-            }
-        />
+        <>
+            <AdvancedFilterBuilder />
+            <SimpleList
+                primaryText={record => record.title}
+                secondaryText={record => `${record.views} views`}
+                tertiaryText={record =>
+                    new Date(record.published_at).toLocaleDateString()
+                }
+            />
+        </>
     </InfiniteList>
 );
 
@@ -130,20 +134,22 @@ const PostListDesktop = () => (
         exporter={exporter}
         actions={postListActions}
     >
-        <DataTable
-            bulkActionButtons={postListBulkActions}
-            rowClick={rowClick}
-            expand={PostPanel}
-            hiddenColumns={['average_note']}
-            sx={{
-                '& .hiddenOnSmallScreens': {
-                    display: {
-                        xs: 'none',
-                        lg: 'table-cell',
+        <>
+            <AdvancedFilterBuilder />
+            <DataTable
+                bulkActionButtons={postListBulkActions}
+                rowClick={rowClick}
+                expand={PostPanel}
+                hiddenColumns={['average_note']}
+                sx={{
+                    '& .hiddenOnSmallScreens': {
+                        display: {
+                            xs: 'none',
+                            lg: 'table-cell',
+                        },
                     },
-                },
-            }}
-        >
+                }}
+            >
             <DataTable.Col source="id" />
             <DataTable.Col
                 source="title"
@@ -204,6 +210,7 @@ const PostListDesktop = () => (
                 <ShowButton />
             </DataTable.Col>
         </DataTable>
+        </>
     </List>
 );
 
