@@ -1,6 +1,8 @@
 # React-admin Simple Example
 
-This is the application we use for our end-to-end tests, and for reproducing bugs via [Stackblitz](https://stackblitz.com/github/marmelab/react-admin/tree/master/examples/simple).
+## Repository Purpose
+
+The purpose of this repository is to compare the implementation of the feature described in [`@docs/advanced-filter-builder-user-story.md`](./docs/advanced-filter-builder-user-story.md). The feature will be implemented using the Gemini CLI. The comparison will involve using three different development tools: Kiro, Spec-Kit, and Tessl. Each tool's implementation will be isolated in its own branch.
 
 ## How to run
 
