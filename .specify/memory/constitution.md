@@ -1,20 +1,15 @@
 <!--
 Sync Impact Report
-Version change: 0.0.0 -> 1.0.0
+Version change: 1.0.0 -> 1.1.0
 List of modified principles:
-- [PRINCIPLE_1_NAME] (Template) -> I. Framework Fidelity
-- [PRINCIPLE_2_NAME] (Template) -> II. TypeScript Strictness
-- [PRINCIPLE_3_NAME] (Template) -> III. Empirical Validation (NON-NEGOTIABLE)
-- [PRINCIPLE_4_NAME] (Template) -> IV. Minimalist & Clean Architecture
-- [PRINCIPLE_5_NAME] (Template) -> V. Internationalization & Accessibility
+- None
 Added sections:
-- Technical Constraints
-- Experiment Workflow
+- VI. Visual Harmony & Pixel-Perfect Alignment
 Removed sections: None
 Templates requiring updates (✅ updated):
-- .specify/templates/plan-template.md
-- .specify/templates/spec-template.md
-- .specify/templates/tasks-template.md
+- .specify/templates/tasks-template.md (Added UI consistency check to Polish phase)
+- .specify/templates/plan-template.md (Alignment verified)
+- .specify/templates/spec-template.md (Alignment verified)
 Follow-up TODOs: None
 -->
 
@@ -42,6 +37,14 @@ Keep the "Simple Example" simple. Prioritize readability and maintainability ove
 
 Support both English and French using `ra-i18n-polyglot`. All UI strings MUST be externalized. Ensure components follow MUI accessibility guidelines.
 
+### VI. Visual Harmony & Pixel-Perfect Alignment
+
+Custom components MUST be indistinguishable from native framework components in style, spacing, and behavior.
+
+- **Icon Selection**: Avoid duplicating icons used for distinct framework features. Use specific icons (e.g., `TuneIcon`) for specialized tools to differentiate them from standard filters.
+- **Alignment & Dimensions**: Ensure precise vertical and horizontal alignment. Use framework-standard line-heights (typically 1.5) and padding (e.g., `4px 5px` for toolbar buttons).
+- **Structural Integrity**: Avoid unnecessary wrapping elements (like extra `Box` components) that break framework-managed layout and alignment. Use `React.Fragment` when a wrapper is not semantically required.
+
 ## Technical Constraints
 
 - **Build Tool**: Vite
@@ -65,4 +68,4 @@ Support both English and French using `ra-i18n-polyglot`. All UI strings MUST be
 - All Pull Requests and tool-generated code MUST verify compliance with these principles.
 - Use `GEMINI.md` for project-specific foundational mandates.
 
-**Version**: 1.0.0 | **Ratified**: 2026-04-02 | **Last Amended**: 2026-04-02
+**Version**: 1.1.0 | **Ratified**: 2026-04-02 | **Last Amended**: 2026-04-03
