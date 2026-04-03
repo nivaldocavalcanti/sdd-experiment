@@ -8,6 +8,34 @@ export const messages = {
         },
         'create-post': 'New post',
     },
+    filter_builder: {
+        title: 'Advanced Filter',
+        add_clause: 'Add Clause',
+        add_group: 'Add Group',
+        apply: 'Apply',
+        save: 'Save Filter',
+        saved_filters: 'Saved Filters',
+        operators: {
+            equals: 'Equals',
+            contains: 'Contains',
+            range: 'Range',
+            greater_than: 'Greater Than',
+            less_than: 'Less Than',
+        },
+        logic: {
+            and: 'AND',
+            or: 'OR',
+        },
+        fields: {
+            field: 'Field',
+            operator: 'Operator',
+            value: 'Value',
+            status: 'Status',
+            published_at: 'Published At',
+            title: 'Title',
+            views: 'Views',
+        },
+    },
     ...englishMessages,
     resources: {
         posts: {

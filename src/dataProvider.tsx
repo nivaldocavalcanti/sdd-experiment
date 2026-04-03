@@ -1,6 +1,8 @@
 import fakeRestProvider from 'ra-data-fakerest';
 import { DataProvider, withLifecycleCallbacks, HttpError } from 'react-admin';
 import get from 'lodash/get.js';
+import { decodeFilter } from './posts/FilterBuilder/utils.js';
+import { getFilterFunction } from './posts/FilterBuilder/filterUtils.js';
 import addUploadFeature from './addUploadFeature';
 import { queryClient } from './queryClient';
 import data from './data';
@@ -26,6 +28,27 @@ const dataProvider = withLifecycleCallbacks(defaultDataProvider, [
         },
     },
 ]);
+
+const addAdvancedFilterSupport = (dataProvider: DataProvider) => ({
+    ...dataProvider,
+    getList: (resource, params) => {
+        if (
+            resource === 'posts' &&
+            params.filter &&
+            params.filter.filter_complex
+        ) {
+            const config = decodeFilter(params.filter.filter_complex);
+            if (config) {
+                const filterFunc = getFilterFunction(config);
+                return dataProvider.getList(resource, {
+                    ...params,
+                    filter: filterFunc,
+                });
+            }
+        }
+        return dataProvider.getList(resource, params);
+    },
+});
 
 const addTagsSearchSupport = (dataProvider: DataProvider) => ({
     ...dataProvider,
@@ -79,7 +102,7 @@ const addTagsSearchSupport = (dataProvider: DataProvider) => ({
 });
 
 const uploadCapableDataProvider = addUploadFeature(
-    addTagsSearchSupport(dataProvider)
+    addTagsSearchSupport(addAdvancedFilterSupport(dataProvider))
 );
 
 const sometimesFailsDataProvider = new Proxy(uploadCapableDataProvider, {
