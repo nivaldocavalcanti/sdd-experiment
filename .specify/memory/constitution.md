@@ -1,50 +1,68 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: 0.0.0 -> 1.0.0
+List of modified principles:
+- [PRINCIPLE_1_NAME] (Template) -> I. Framework Fidelity
+- [PRINCIPLE_2_NAME] (Template) -> II. TypeScript Strictness
+- [PRINCIPLE_3_NAME] (Template) -> III. Empirical Validation (NON-NEGOTIABLE)
+- [PRINCIPLE_4_NAME] (Template) -> IV. Minimalist & Clean Architecture
+- [PRINCIPLE_5_NAME] (Template) -> V. Internationalization & Accessibility
+Added sections:
+- Technical Constraints
+- Experiment Workflow
+Removed sections: None
+Templates requiring updates (✅ updated):
+- .specify/templates/plan-template.md
+- .specify/templates/spec-template.md
+- .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+
+# React-admin Simple Example Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Framework Fidelity
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Strictly adhere to `react-admin` and Material UI (MUI) patterns. Use built-in hooks (`useNotify`, `useRedirect`, etc.) and components. Avoid custom abstractions that deviate from the core framework unless explicitly required for the experiment.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. TypeScript Strictness
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+All new code MUST be fully typed. Use strict null checks. Avoid `any` and unsafe type assertions. Ensure prop types are clearly defined for all components.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Empirical Validation (NON-NEGOTIABLE)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Every bug fix or feature MUST be accompanied by a reproduction script or an automated test (unit or E2E). Validation is the only path to finality. Use the project's existing test infrastructure. Tests should be written before or alongside implementation.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Minimalist & Clean Architecture
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Keep the "Simple Example" simple. Prioritize readability and maintainability over "just-in-case" flexibility. Consolidate logic into clean abstractions rather than threading state across unrelated layers.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Internationalization & Accessibility
+
+Support both English and French using `ra-i18n-polyglot`. All UI strings MUST be externalized. Ensure components follow MUI accessibility guidelines.
+
+## Technical Constraints
+
+- **Build Tool**: Vite
+- **Data Provider**: `ra-data-fakerest` for client-side data simulation.
+- **State Management**: React Query and React Router (as provided by react-admin).
+- **Import Style**: Use default imports for MUI icons. Specify file extensions for `lodash` imports (e.g., `import get from 'lodash/get.js'`).
+
+## Experiment Workflow
+
+- Implementations MUST be isolated in their respective tool branches (Kiro, Spec-Kit, Tessl).
+- The `advanced-filter-builder-user-story.md` serves as the primary specification for feature comparisons.
+- Each tool implementation should be evaluated for developer experience, code quality, and alignment with these principles.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes all other informal practices and general defaults.
+- Amendments require a version bump:
+  - MAJOR: Backward incompatible governance or principle removals.
+  - MINOR: New principle or section added.
+  - PATCH: Clarifications, wording, or non-semantic refinements.
+- All Pull Requests and tool-generated code MUST verify compliance with these principles.
+- Use `GEMINI.md` for project-specific foundational mandates.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-04-02 | **Last Amended**: 2026-04-02
