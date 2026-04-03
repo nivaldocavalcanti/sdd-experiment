@@ -24,9 +24,9 @@ description: "Task list for Advanced Filter Builder implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure `src/posts/FilterBuilder/` per implementation plan
-- [ ] T002 Verify project dependencies in `package.json` (ra-data-fakerest, MUI)
-- [ ] T003 [P] Add translation keys for Filter Builder in `src/i18n/en.ts` and `src/i18n/fr.ts`
+- [x] T001 Create project structure `src/posts/FilterBuilder/` per implementation plan
+- [x] T002 Verify project dependencies in `package.json` (ra-data-fakerest, MUI)
+- [x] T003 [P] Add translation keys for Filter Builder in `src/i18n/en.ts` and `src/i18n/fr.ts`
 
 ---
 
@@ -36,11 +36,11 @@ description: "Task list for Advanced Filter Builder implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Define Filter types (FilterClause, FilterGroup, FilterConfiguration) in `src/posts/FilterBuilder/types.ts`
-- [ ] T005 [P] Implement base64 URL encoding/decoding utilities in `src/posts/FilterBuilder/utils.ts`
-- [ ] T006 Implement filter-to-query translation logic in `src/posts/FilterBuilder/filterUtils.ts`
-- [ ] T007 [P] Create unit tests for filter logic in `tests/unit/filter-logic.spec.ts`
-- [ ] T008 Update `src/dataProvider.tsx` to handle `filter_complex` parameter from the UI
+- [x] T004 Define Filter types (FilterClause, FilterGroup, FilterConfiguration) in `src/posts/FilterBuilder/types.ts`
+- [x] T005 [P] Implement base64 URL encoding/decoding utilities in `src/posts/FilterBuilder/utils.ts`
+- [x] T006 Implement filter-to-query translation logic in `src/posts/FilterBuilder/filterUtils.ts`
+- [x] T007 [P] Create unit tests for filter logic in `tests/unit/filter-logic.spec.ts`
+- [x] T008 Update `src/dataProvider.tsx` to handle `filter_complex` parameter from the UI
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -56,15 +56,15 @@ description: "Task list for Advanced Filter Builder implementation"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T009 [P] [US1] Create integration test for filter building in `tests/e2e/advanced-filter.spec.ts`
+- [x] T009 [P] [US1] Create integration test for filter building in `tests/e2e/advanced-filter.spec.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T010 [P] [US1] Implement `FilterClause` component in `src/posts/FilterBuilder/FilterClause.tsx`
-- [ ] T011 [P] [US1] Implement recursive `FilterGroup` component in `src/posts/FilterBuilder/FilterGroup.tsx`
-- [ ] T012 [US1] Implement main `FilterBuilder` entry point in `src/posts/FilterBuilder/index.tsx`
-- [ ] T013 [US1] Integrate `FilterBuilder` into `src/posts/PostList.tsx`
-- [ ] T014 [US1] Implement filter chips display above the list in `src/posts/PostList.tsx`
+- [x] T010 [P] [US1] Implement `FilterClause` component in `src/posts/FilterBuilder/FilterClause.tsx`
+- [x] T011 [P] [US1] Implement recursive `FilterGroup` component in `src/posts/FilterBuilder/FilterGroup.tsx`
+- [x] T012 [US1] Implement main `FilterBuilder` entry point in `src/posts/FilterBuilder/index.tsx`
+- [x] T013 [US1] Integrate `FilterBuilder` into `src/posts/PostList.tsx`
+- [x] T014 [US1] Implement filter chips display above the list in `src/posts/PostList.tsx`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -78,13 +78,13 @@ description: "Task list for Advanced Filter Builder implementation"
 
 ### Tests for User Story 2 (MANDATORY per Principle III) ⚠️
 
-- [ ] T015 [P] [US2] Add E2E test for URL/LocalStorage restoration in `tests/e2e/advanced-filter.spec.ts`
+- [x] T015 [P] [US2] Add E2E test for URL/LocalStorage restoration in `tests/e2e/advanced-filter.spec.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T016 [P] [US2] Implement `useFilterPersistence` hook in `src/posts/FilterBuilder/useFilterPersistence.ts`
-- [ ] T017 [US2] Integrate persistence hook into `FilterBuilder` and `PostList`
-- [ ] T018 [US2] Add logic to reset to page 1 when filters change in `src/posts/PostList.tsx`
+- [x] T016 [P] [US2] Implement `useFilterPersistence` hook in `src/posts/FilterBuilder/useFilterPersistence.ts`
+- [x] T017 [US2] Integrate persistence hook into `FilterBuilder` and `PostList`
+- [x] T018 [US2] Add logic to reset to page 1 when filters change in `src/posts/PostList.tsx`
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -98,13 +98,13 @@ description: "Task list for Advanced Filter Builder implementation"
 
 ### Tests for User Story 3 (MANDATORY per Principle III) ⚠️
 
-- [ ] T019 [P] [US3] Add E2E test for named filters management in `tests/e2e/advanced-filter.spec.ts`
+- [x] T019 [P] [US3] Add E2E test for named filters management in `tests/e2e/advanced-filter.spec.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T020 [P] [US3] Implement `SavedFilterList` component in `src/posts/FilterBuilder/SavedFilterList.tsx`
-- [ ] T021 [US3] Add "Save filter" button and dialog in `src/posts/FilterBuilder/index.tsx`
-- [ ] T022 [US3] Implement logic for deleting and selecting saved filters
+- [x] T020 [P] [US3] Implement `SavedFilterList` component in `src/posts/FilterBuilder/SavedFilterList.tsx`
+- [x] T021 [US3] Add "Save filter" button and dialog in `src/posts/FilterBuilder/index.tsx`
+- [x] T022 [US3] Implement logic for deleting and selecting saved filters
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -114,9 +114,9 @@ description: "Task list for Advanced Filter Builder implementation"
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T023 [P] Ensure accessibility (ARIA labels) in `FilterBuilder` components
-- [ ] T024 [P] Finalize French translations in `src/i18n/fr.ts`
-- [ ] T025 Run `quickstart.md` validation scenarios
+- [x] T023 [P] Ensure accessibility (ARIA labels) in `FilterBuilder` components
+- [x] T024 [P] Finalize French translations in `src/i18n/fr.ts`
+- [x] T025 Run `quickstart.md` validation scenarios
 
 ---
 
