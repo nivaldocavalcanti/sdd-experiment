@@ -8,6 +8,34 @@ export default {
         },
         'create-post': 'Nouveau post',
     },
+    filter_builder: {
+        title: 'Filtre Avancé',
+        add_clause: 'Ajouter une Clause',
+        add_group: 'Ajouter un Groupe',
+        apply: 'Appliquer',
+        save: 'Sauvegarder le Filtre',
+        saved_filters: 'Filtres Sauvegardés',
+        operators: {
+            equals: 'Égal à',
+            contains: 'Contient',
+            range: 'Plage',
+            greater_than: 'Plus grand que',
+            less_than: 'Plus petit que',
+        },
+        logic: {
+            and: 'ET',
+            or: 'OU',
+        },
+        fields: {
+            field: 'Champ',
+            operator: 'Opérateur',
+            value: 'Valeur',
+            status: 'Statut',
+            published_at: 'Publié le',
+            title: 'Titre',
+            views: 'Vues',
+        },
+    },
     ...frenchMessages,
     resources: {
         posts: {

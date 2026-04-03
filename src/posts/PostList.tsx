@@ -1,6 +1,6 @@
 import * as React from 'react';
 import BookIcon from '@mui/icons-material/Book';
-import { Chip, useMediaQuery } from '@mui/material';
+import { Box, Chip, useMediaQuery } from '@mui/material';
 import { Theme } from '@mui/material/styles';
 import lodashGet from 'lodash/get.js';
 import jsonExport from 'jsonexport/dist';
@@ -27,13 +27,37 @@ import {
     SingleFieldList,
     TextInput,
     TopToolbar,
+    useListContext,
     useRecordContext,
     useTranslate,
 } from 'react-admin';
 
 import ResetViewsButton from './ResetViewsButton';
+import FilterBuilder from './FilterBuilder/index.js';
 
 export const PostIcon = BookIcon;
+
+const FilterChips = () => {
+    const { filterValues, setFilters } = useListContext();
+    if (!filterValues.filter_complex) return null;
+
+    const handleDelete = () => {
+        const newFilters = { ...filterValues };
+        delete newFilters.filter_complex;
+        setFilters(newFilters, {});
+    };
+
+    return (
+        <Box display="flex" flexWrap="wrap" gap={1} mb={2}>
+            <Chip
+                label="Advanced Filter Active"
+                onDelete={handleDelete}
+                color="primary"
+                variant="outlined"
+            />
+        </Box>
+    );
+};
 
 const QuickFilter = ({
     label,
@@ -68,6 +92,7 @@ const exporter = posts => {
 
 const postListMobileActions = (
     <TopToolbar>
+        <FilterBuilder />
         <FilterButton />
         <CreateButton />
         <ExportButton />
@@ -81,6 +106,7 @@ const PostListMobile = () => (
         exporter={exporter}
         actions={postListMobileActions}
     >
+        <FilterChips />
         <SimpleList
             primaryText={record => record.title}
             secondaryText={record => `${record.views} views`}
@@ -101,6 +127,7 @@ const postListBulkActions = (
 
 const postListActions = (
     <TopToolbar>
+        <FilterBuilder />
         <FilterButton />
         <ColumnsButton />
         <CreateButton />
@@ -130,6 +157,7 @@ const PostListDesktop = () => (
         exporter={exporter}
         actions={postListActions}
     >
+        <FilterChips />
         <DataTable
             bulkActionButtons={postListBulkActions}
             rowClick={rowClick}
