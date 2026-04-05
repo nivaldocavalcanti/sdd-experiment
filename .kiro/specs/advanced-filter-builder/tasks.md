@@ -29,13 +29,13 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - `// Feature: advanced-filter-builder, Property 7: URL Encoding Round Trip`
     - **Validates: Requirements 8.1, 8.3, 9.1**
 
-- [ ] 3. Implement FilterValidator module
-  - [ ] 3.1 Create `src/posts/filterBuilder/FilterValidator.ts` with `validate(obj: unknown): { valid: true; data: FilterSet } | { valid: false; error: string }`
+- [-] 3. Implement FilterValidator module
+  - [x] 3.1 Create `src/posts/filterBuilder/FilterValidator.ts` with `validate(obj: unknown): { valid: true; data: FilterSet } | { valid: false; error: string }`
     - Check presence and type of `logic` (`'AND' | 'OR'`), `clauses` array, and each clause's `id`, `field`, `operator`, `value`, and optional `valueTo`
     - Reject unknown `field` or `operator` values; reject `range` clauses missing `valueTo`
     - _Requirements: 10.4, 11.1, 11.2_
 
-  - [ ]* 3.2 Write property test for schema-invalid objects rejected (Property 5)
+  - [-] 3.2 Write property test for schema-invalid objects rejected (Property 5)
     - Use fast-check to generate arbitrary `FilterSet` objects with one required field corrupted or removed
     - Assert `FilterValidator.validate` returns `{ valid: false }` for all such inputs
     - `// Feature: advanced-filter-builder, Property 5: Schema-Invalid Objects Rejected`
