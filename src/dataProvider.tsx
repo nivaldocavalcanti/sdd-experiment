@@ -3,14 +3,55 @@ import { DataProvider, withLifecycleCallbacks, HttpError } from 'react-admin';
 import get from 'lodash/get.js';
 import addUploadFeature from './addUploadFeature';
 import { queryClient } from './queryClient';
+import { evaluateAdvancedFilter } from './posts/advancedFilterUtils';
 import data from './data';
 
 const defaultDataProvider = fakeRestProvider(data, true, 300);
 
-const dataProvider = withLifecycleCallbacks(defaultDataProvider, [
-    {
-        resource: 'posts',
-        beforeDelete: async ({ id }, dp) => {
+const addAdvancedFilterSupport = (dataProvider: DataProvider) => ({
+    ...dataProvider,
+    getList: (resource, params) => {
+        if (params.filter && params.filter._advanced) {
+            let advancedFilter;
+            try {
+                advancedFilter = typeof params.filter._advanced === 'string' 
+                    ? JSON.parse(params.filter._advanced) 
+                    : params.filter._advanced;
+            } catch (e) {
+                console.error('Failed to parse advanced filter', e);
+                return dataProvider.getList(resource, params);
+            }
+            
+            const { _advanced, ...otherFilters } = params.filter;
+            
+            return dataProvider.getList(resource, {
+                ...params,
+                filter: record => {
+                    // Check other filters first
+                    const matchesOthers = Object.keys(otherFilters).every(key => {
+                        if (key === 'q') {
+                            const searchRegExp = new RegExp(otherFilters[key], 'i');
+                            return JSON.stringify(record).match(searchRegExp) !== null;
+                        }
+                        return record[key] == otherFilters[key];
+                    });
+                    
+                    if (!matchesOthers) return false;
+                    
+                    return evaluateAdvancedFilter(record, advancedFilter);
+                }
+            });
+        }
+        return dataProvider.getList(resource, params);
+    }
+});
+
+const dataProvider = withLifecycleCallbacks(
+    addAdvancedFilterSupport(defaultDataProvider),
+    [
+        {
+            resource: 'posts',
+            beforeDelete: async ({ id }, dp) => {
             // delete related comments
             const { data: comments } = await dp.getList('comments', {
                 filter: { post_id: id },
