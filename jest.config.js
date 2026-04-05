@@ -1,42 +1,22 @@
-const path = require('path');
-const fs = require('fs');
-
-const packages = fs.readdirSync(path.resolve(__dirname, './packages'));
-const moduleNameMapper = packages.reduce((mapper, dirName) => {
-    const pkg = require(
-        path.resolve(__dirname, './packages', dirName, 'package.json')
-    );
-    mapper[`^${pkg.name}(.*)$`] = path.join(
-        __dirname,
-        `./packages/${dirName}/src$1`
-    );
-    return mapper;
-}, {});
-
-module.exports = {
-    globalSetup: './test-global-setup.js',
-    setupFilesAfterEnv: ['./test-setup.js'],
+/** @type {import('jest').Config} */
+export default {
     testEnvironment: 'jsdom',
-    testPathIgnorePatterns: [
-        '/node_modules/',
-        '/lib/',
-        '/esm/',
-        '/examples/simple/',
-        '/packages/create-react-admin/templates',
-    ],
-    transformIgnorePatterns: [
-        '[/\\\\]node_modules[/\\\\](?!(@hookform|react-hotkeys-hook|@faker-js/faker)/).+\\.(js|jsx|mjs|ts|tsx)$',
-    ],
     transform: {
-        // '^.+\\.[tj]sx?$' to process js/ts with `ts-jest`
         '^.+\\.[tj]sx?$': [
             'ts-jest',
             {
                 isolatedModules: true,
                 useESM: true,
+                tsconfig: {
+                    jsx: 'react-jsx',
+                },
             },
         ],
     },
-    moduleNameMapper,
-    testTimeout: 60000,
+    extensionsToTreatAsEsm: ['.ts', '.tsx'],
+    moduleNameMapper: {
+        '^(\\.{1,2}/.*)\\.js$': '$1',
+    },
+    testPathIgnorePatterns: ['/node_modules/', '/dist/'],
+    testTimeout: 30000,
 };
