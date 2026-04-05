@@ -11,19 +11,19 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - Create `src/posts/filterBuilder/fieldDefinitions.ts` exporting the `FIELD_DEFINITIONS` constant that maps each field to its label, type, and supported operators
   - _Requirements: 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 2. Implement FilterSerializer module
+- [x] 2. Implement FilterSerializer module
   - [x] 2.1 Create `src/posts/filterBuilder/FilterSerializer.ts` with `serialize(fs: FilterSet): string` and `deserialize(raw: string): FilterSet` functions
     - `serialize` uses `JSON.stringify`; `deserialize` uses `JSON.parse` and delegates to `FilterValidator`
     - Add `encodeToUrl(fs: FilterSet): string` and `decodeFromUrl(encoded: string): FilterSet` helpers (URL-encode/decode the JSON string)
     - _Requirements: 10.1, 10.2, 8.1, 8.3_
 
-  - [ ]* 2.2 Write property test for serialization round trip (Property 1)
+  - [x] 2.2 Write property test for serialization round trip (Property 1)
     - Use fast-check to generate arbitrary valid `FilterSet` objects
     - Assert `deserialize(serialize(fs))` deep-equals `fs` for ≥100 iterations
     - `// Feature: advanced-filter-builder, Property 1: Serialization Round Trip`
     - **Validates: Requirements 10.1, 10.2, 10.3**
 
-  - [ ]* 2.3 Write property test for URL encoding round trip (Property 7)
+  - [x] 2.3 Write property test for URL encoding round trip (Property 7)
     - Use fast-check to generate arbitrary valid `FilterSet` objects
     - Assert `decodeFromUrl(encodeToUrl(fs))` deep-equals `fs` for ≥100 iterations
     - `// Feature: advanced-filter-builder, Property 7: URL Encoding Round Trip`
