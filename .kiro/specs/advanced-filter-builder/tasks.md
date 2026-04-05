@@ -12,7 +12,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - _Requirements: 2.2, 2.3, 2.4, 2.5_
 
 - [ ] 2. Implement FilterSerializer module
-  - [ ] 2.1 Create `src/posts/filterBuilder/FilterSerializer.ts` with `serialize(fs: FilterSet): string` and `deserialize(raw: string): FilterSet` functions
+  - [x] 2.1 Create `src/posts/filterBuilder/FilterSerializer.ts` with `serialize(fs: FilterSet): string` and `deserialize(raw: string): FilterSet` functions
     - `serialize` uses `JSON.stringify`; `deserialize` uses `JSON.parse` and delegates to `FilterValidator`
     - Add `encodeToUrl(fs: FilterSet): string` and `decodeFromUrl(encoded: string): FilterSet` helpers (URL-encode/decode the JSON string)
     - _Requirements: 10.1, 10.2, 8.1, 8.3_
