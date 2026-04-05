@@ -29,13 +29,13 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - `// Feature: advanced-filter-builder, Property 7: URL Encoding Round Trip`
     - **Validates: Requirements 8.1, 8.3, 9.1**
 
-- [-] 3. Implement FilterValidator module
+- [x] 3. Implement FilterValidator module
   - [x] 3.1 Create `src/posts/filterBuilder/FilterValidator.ts` with `validate(obj: unknown): { valid: true; data: FilterSet } | { valid: false; error: string }`
     - Check presence and type of `logic` (`'AND' | 'OR'`), `clauses` array, and each clause's `id`, `field`, `operator`, `value`, and optional `valueTo`
     - Reject unknown `field` or `operator` values; reject `range` clauses missing `valueTo`
     - _Requirements: 10.4, 11.1, 11.2_
 
-  - [-] 3.2 Write property test for schema-invalid objects rejected (Property 5)
+  - [x] 3.2 Write property test for schema-invalid objects rejected (Property 5)
     - Use fast-check to generate arbitrary `FilterSet` objects with one required field corrupted or removed
     - Assert `FilterValidator.validate` returns `{ valid: false }` for all such inputs
     - `// Feature: advanced-filter-builder, Property 5: Schema-Invalid Objects Rejected`
@@ -48,19 +48,19 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - Map `equals` → `{ [field]: value }`, `contains` → `{ [field]_q: value }`, `range` → `{ [field]_gte: value, [field]_lte: valueTo }`
     - _Requirements: 5.3, 5.4, 5.5, 5.6, 5.7_
 
-  - [ ]* 4.2 Write property test for AND translation (Property 3)
+  - [ ] 4.2 Write property test for AND translation (Property 3)
     - Use fast-check to generate arbitrary `FilterSet` with `logic: 'AND'`
     - Assert result is a flat object with all clause keys and no `or` key
     - `// Feature: advanced-filter-builder, Property 3: AND Translation Produces Merged Flat Object`
     - **Validates: Requirements 5.3, 5.4, 5.5, 5.6**
 
-  - [ ]* 4.3 Write property test for OR translation (Property 4)
+  - [ ] 4.3 Write property test for OR translation (Property 4)
     - Use fast-check to generate arbitrary `FilterSet` with `logic: 'OR'` and ≥2 clauses
     - Assert result has `or` array whose length equals the number of clauses
     - `// Feature: advanced-filter-builder, Property 4: OR Translation Produces or Array`
     - **Validates: Requirements 5.7**
 
-  - [ ]* 4.4 Write property test for operator compatibility invariant (Property 2)
+  - [ ] 4.4 Write property test for operator compatibility invariant (Property 2)
     - Use fast-check to generate arbitrary `FilterClause` values
     - Assert the operator is in the allowed set for the clause's field type per `FIELD_DEFINITIONS`
     - `// Feature: advanced-filter-builder, Property 2: Operator Compatibility Invariant`
@@ -78,7 +78,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - Handle `localStorage` `SecurityError` by operating in-memory and showing persistent info notification (Requirement 11.3)
   - _Requirements: 9.1, 9.2, 9.3, 5.1, 5.2, 6.3, 7.2, 7.3, 8.1, 8.2, 11.1, 11.2, 11.3, 11.4_
 
-  - [ ]* 6.1 Write unit tests for useFilterState hook
+  - [ ] 6.1 Write unit tests for useFilterState hook
     - Test mount with URL param, mount with localStorage, mount with both (URL wins), mount with invalid state (discards and notifies)
     - Test `applyFilters` resets page to 1 and writes URL param
     - Test `saveFilters` writes to localStorage
@@ -88,7 +88,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - [ ] 7.1 Create `src/posts/filterBuilder/FilterChip.tsx` rendering a MUI `Chip` with a human-readable summary (field, operator, value/valueTo) and a delete icon that calls `onRemove`
     - _Requirements: 4.2, 4.3_
 
-  - [ ]* 7.2 Write property test for chip summary content (Property 6)
+  - [ ] 7.2 Write property test for chip summary content (Property 6)
     - Use fast-check to generate arbitrary `FilterClause` values
     - Render `FilterChip` and assert the rendered text contains the field name, operator name, and all value(s)
     - `// Feature: advanced-filter-builder, Property 6: Chip Summary Contains Field, Operator, and Value`
@@ -97,7 +97,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - [ ] 7.3 Create `src/posts/filterBuilder/FilterChipBar.tsx` rendering one `FilterChip` per clause in the active `FilterSet`; renders nothing when the set is empty
     - _Requirements: 4.1, 4.4_
 
-  - [ ]* 7.4 Write property test for chip count equals clause count (Property 8)
+  - [ ] 7.4 Write property test for chip count equals clause count (Property 8)
     - Use fast-check to generate arbitrary `FilterSet` objects (including empty)
     - Render `FilterChipBar` and assert the number of rendered chips equals the number of clauses
     - `// Feature: advanced-filter-builder, Property 8: Chip Count Equals Clause Count`
@@ -113,7 +113,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - Default logic operator to `AND` for new filter sets
     - _Requirements: 2.1, 2.9, 3.1, 3.2, 3.3, 5.2, 7.1_
 
-  - [ ]* 8.3 Write unit tests for FilterBuilderPanel
+  - [ ] 8.3 Write unit tests for FilterBuilderPanel
     - Test that selecting `range` operator shows two value inputs
     - Test that changing field updates available operators
     - Test that "Add clause" appends a new empty row
