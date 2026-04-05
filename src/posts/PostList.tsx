@@ -32,6 +32,10 @@ import {
 } from 'react-admin';
 
 import ResetViewsButton from './ResetViewsButton';
+import {
+    AdvancedFilterButton,
+    AdvancedFilterChips,
+} from './AdvancedFilterComponents';
 
 export const PostIcon = BookIcon;
 
@@ -81,6 +85,7 @@ const PostListMobile = () => (
         exporter={exporter}
         actions={postListMobileActions}
     >
+        <AdvancedFilterChips />
         <SimpleList
             primaryText={record => record.title}
             secondaryText={record => `${record.views} views`}
@@ -102,6 +107,7 @@ const postListBulkActions = (
 const postListActions = (
     <TopToolbar>
         <FilterButton />
+        <AdvancedFilterButton />
         <ColumnsButton />
         <CreateButton />
         <ExportButton />
@@ -130,6 +136,7 @@ const PostListDesktop = () => (
         exporter={exporter}
         actions={postListActions}
     >
+        <AdvancedFilterChips />
         <DataTable
             bulkActionButtons={postListBulkActions}
             rowClick={rowClick}
