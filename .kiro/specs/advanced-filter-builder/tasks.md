@@ -6,7 +6,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
 
 ## Tasks
 
-- [ ] 1. Define core types and field definitions
+- [x] 1. Define core types and field definitions
   - Create `src/posts/filterBuilder/types.ts` with `FilterSet`, `FilterClause`, `FilterField`, `FilterOperator`, and `FieldDefinition` interfaces
   - Create `src/posts/filterBuilder/fieldDefinitions.ts` exporting the `FIELD_DEFINITIONS` constant that maps each field to its label, type, and supported operators
   - _Requirements: 2.2, 2.3, 2.4, 2.5_
