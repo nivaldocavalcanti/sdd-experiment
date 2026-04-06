@@ -41,26 +41,26 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - `// Feature: advanced-filter-builder, Property 5: Schema-Invalid Objects Rejected`
     - **Validates: Requirements 10.4, 11.1, 11.2**
 
-- [-] 4. Implement translateFilterSet function
+- [x] 4. Implement translateFilterSet function
   - [x] 4.1 Create `src/posts/filterBuilder/translateFilterSet.ts` with `translateFilterSet(fs: FilterSet): Record<string, unknown>`
     - For `AND`: merge all clause params into a single flat object
     - For `OR`: return `{ or: [clauseParams, ...] }`
     - Map `equals` → `{ [field]: value }`, `contains` → `{ [field]_q: value }`, `range` → `{ [field]_gte: value, [field]_lte: valueTo }`
     - _Requirements: 5.3, 5.4, 5.5, 5.6, 5.7_
 
-  - [ ] 4.2 Write property test for AND translation (Property 3)
+  - [x] 4.2 Write property test for AND translation (Property 3)
     - Use fast-check to generate arbitrary `FilterSet` with `logic: 'AND'`
     - Assert result is a flat object with all clause keys and no `or` key
     - `// Feature: advanced-filter-builder, Property 3: AND Translation Produces Merged Flat Object`
     - **Validates: Requirements 5.3, 5.4, 5.5, 5.6**
 
-  - [ ] 4.3 Write property test for OR translation (Property 4)
+  - [x] 4.3 Write property test for OR translation (Property 4)
     - Use fast-check to generate arbitrary `FilterSet` with `logic: 'OR'` and ≥2 clauses
     - Assert result has `or` array whose length equals the number of clauses
     - `// Feature: advanced-filter-builder, Property 4: OR Translation Produces or Array`
     - **Validates: Requirements 5.7**
 
-  - [ ] 4.4 Write property test for operator compatibility invariant (Property 2)
+  - [x] 4.4 Write property test for operator compatibility invariant (Property 2)
     - Use fast-check to generate arbitrary `FilterClause` values
     - Assert the operator is in the allowed set for the clause's field type per `FIELD_DEFINITIONS`
     - `// Feature: advanced-filter-builder, Property 2: Operator Compatibility Invariant`
