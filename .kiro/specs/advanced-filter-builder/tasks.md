@@ -84,8 +84,8 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - Test `saveFilters` writes to localStorage
     - _Requirements: 9.1, 9.2, 9.3, 11.1, 11.2, 11.3_
 
-- [ ] 7. Implement FilterChip and FilterChipBar components
-  - [ ] 7.1 Create `src/posts/filterBuilder/FilterChip.tsx` rendering a MUI `Chip` with a human-readable summary (field, operator, value/valueTo) and a delete icon that calls `onRemove`
+- [x] 7. Implement FilterChip and FilterChipBar components
+  - [x] 7.1 Create `src/posts/filterBuilder/FilterChip.tsx` rendering a MUI `Chip` with a human-readable summary (field, operator, value/valueTo) and a delete icon that calls `onRemove`
     - _Requirements: 4.2, 4.3_
 
   - [ ] 7.2 Write property test for chip summary content (Property 6)
@@ -94,7 +94,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - `// Feature: advanced-filter-builder, Property 6: Chip Summary Contains Field, Operator, and Value`
     - **Validates: Requirements 4.2**
 
-  - [ ] 7.3 Create `src/posts/filterBuilder/FilterChipBar.tsx` rendering one `FilterChip` per clause in the active `FilterSet`; renders nothing when the set is empty
+  - [x] 7.3 Create `src/posts/filterBuilder/FilterChipBar.tsx` rendering one `FilterChip` per clause in the active `FilterSet`; renders nothing when the set is empty
     - _Requirements: 4.1, 4.4_
 
   - [ ] 7.4 Write property test for chip count equals clause count (Property 8)
