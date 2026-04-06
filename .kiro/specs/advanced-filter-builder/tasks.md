@@ -41,8 +41,8 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - `// Feature: advanced-filter-builder, Property 5: Schema-Invalid Objects Rejected`
     - **Validates: Requirements 10.4, 11.1, 11.2**
 
-- [ ] 4. Implement translateFilterSet function
-  - [ ] 4.1 Create `src/posts/filterBuilder/translateFilterSet.ts` with `translateFilterSet(fs: FilterSet): Record<string, unknown>`
+- [-] 4. Implement translateFilterSet function
+  - [x] 4.1 Create `src/posts/filterBuilder/translateFilterSet.ts` with `translateFilterSet(fs: FilterSet): Record<string, unknown>`
     - For `AND`: merge all clause params into a single flat object
     - For `OR`: return `{ or: [clauseParams, ...] }`
     - Map `equals` → `{ [field]: value }`, `contains` → `{ [field]_q: value }`, `range` → `{ [field]_gte: value, [field]_lte: valueTo }`
