@@ -66,7 +66,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - `// Feature: advanced-filter-builder, Property 2: Operator Compatibility Invariant`
     - **Validates: Requirements 2.3, 2.4, 2.5, 2.6**
 
-- [ ] 5. Checkpoint — Ensure all logic-layer tests pass
+- [x] 5. Checkpoint — Ensure all logic-layer tests pass
   - Run `npx jest src/posts/filterBuilder` and confirm all passing; ask the user if questions arise.
 
 - [ ] 6. Implement useFilterState hook
