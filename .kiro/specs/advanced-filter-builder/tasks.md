@@ -103,17 +103,17 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - `// Feature: advanced-filter-builder, Property 8: Chip Count Equals Clause Count`
     - **Validates: Requirements 4.1, 4.4**
 
-- [ ] 8. Implement FilterBuilderPanel and sub-components
-  - [ ] 8.1 Create `src/posts/filterBuilder/FilterClauseRow.tsx` with `FieldSelector`, `OperatorSelector` (filtered by field type), and `ValueInput`(s)
+- [-] 8. Implement FilterBuilderPanel and sub-components
+  - [x] 8.1 Create `src/posts/filterBuilder/FilterClauseRow.tsx` with `FieldSelector`, `OperatorSelector` (filtered by field type), and `ValueInput`(s)
     - When `range` operator is selected, render two inputs labeled "from" and "to"
     - When field changes, reset operator to the first compatible operator for the new field type
     - _Requirements: 2.3, 2.4, 2.5, 2.6, 2.7, 2.8_
 
-  - [ ] 8.2 Create `src/posts/filterBuilder/FilterBuilderPanel.tsx` with `LogicOperatorSelector` (AND/OR toggle), list of `FilterClauseRow` components, "Add clause" button, "Apply" button, and "Save filter" button
+  - [x] 8.2 Create `src/posts/filterBuilder/FilterBuilderPanel.tsx` with `LogicOperatorSelector` (AND/OR toggle), list of `FilterClauseRow` components, "Add clause" button, "Apply" button, and "Save filter" button
     - Default logic operator to `AND` for new filter sets
     - _Requirements: 2.1, 2.9, 3.1, 3.2, 3.3, 5.2, 7.1_
 
-  - [ ] 8.3 Write unit tests for FilterBuilderPanel
+  - [-] 8.3 Write unit tests for FilterBuilderPanel
     - Test that selecting `range` operator shows two value inputs
     - Test that changing field updates available operators
     - Test that "Add clause" appends a new empty row
