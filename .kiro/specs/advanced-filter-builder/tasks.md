@@ -97,7 +97,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - [x] 7.3 Create `src/posts/filterBuilder/FilterChipBar.tsx` rendering one `FilterChip` per clause in the active `FilterSet`; renders nothing when the set is empty
     - _Requirements: 4.1, 4.4_
 
-  - [ ] 7.4 Write property test for chip count equals clause count (Property 8)
+  - [x] 7.4 Write property test for chip count equals clause count (Property 8)
     - Use fast-check to generate arbitrary `FilterSet` objects (including empty)
     - Render `FilterChipBar` and assert the number of rendered chips equals the number of clauses
     - `// Feature: advanced-filter-builder, Property 8: Chip Count Equals Clause Count`
