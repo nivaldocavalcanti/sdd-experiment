@@ -88,7 +88,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - [x] 7.1 Create `src/posts/filterBuilder/FilterChip.tsx` rendering a MUI `Chip` with a human-readable summary (field, operator, value/valueTo) and a delete icon that calls `onRemove`
     - _Requirements: 4.2, 4.3_
 
-  - [ ] 7.2 Write property test for chip summary content (Property 6)
+  - [x] 7.2 Write property test for chip summary content (Property 6)
     - Use fast-check to generate arbitrary `FilterClause` values
     - Render `FilterChip` and assert the rendered text contains the field name, operator name, and all value(s)
     - `// Feature: advanced-filter-builder, Property 6: Chip Summary Contains Field, Operator, and Value`
