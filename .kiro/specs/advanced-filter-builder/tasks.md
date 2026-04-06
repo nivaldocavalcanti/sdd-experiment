@@ -69,7 +69,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
 - [x] 5. Checkpoint — Ensure all logic-layer tests pass
   - Run `npx jest src/posts/filterBuilder` and confirm all passing; ask the user if questions arise.
 
-- [ ] 6. Implement useFilterState hook
+- [-] 6. Implement useFilterState hook
   - Create `src/posts/filterBuilder/useFilterState.ts` implementing the `UseFilterStateReturn` interface from the design
   - On mount: read URL `filters` param first; fall back to localStorage `advanced-filter-builder:saved`; validate via `FilterValidator`; discard and notify on invalid state (Requirements 9.1, 9.2, 9.3, 11.1, 11.2, 11.3, 11.4)
   - `applyFilters()`: call `translateFilterSet`, call react-admin `setFilters`, reset page to 1, write serialized state to URL via `history.replaceState` (Requirements 5.1, 5.2, 6.3, 8.1, 8.2)
