@@ -4,25 +4,20 @@ import Button from '@mui/material/Button';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import { ColumnsButton, CreateButton, ExportButton, FilterButton, TopToolbar } from 'react-admin';
 import FilterBuilderPanel from './FilterBuilderPanel';
-import type { FilterSet } from './types';
+import FilterChipBar from './FilterChipBar';
+import { useFilterState } from './useFilterState';
 
-export interface FilterBuilderToolbarProps {
-  panelOpen: boolean;
-  setPanelOpen: (open: boolean) => void;
-  filterSet: FilterSet;
-  onFilterSetChange: (fs: FilterSet) => void;
-  onApply: () => void;
-  onSave: () => void;
-}
+const FilterBuilderToolbar: React.FC = () => {
+  const {
+    filterSet,
+    panelOpen,
+    setPanelOpen,
+    updateFilterSet,
+    applyFilters,
+    saveFilters,
+    removeClause,
+  } = useFilterState();
 
-const FilterBuilderToolbar: React.FC<FilterBuilderToolbarProps> = ({
-  panelOpen,
-  setPanelOpen,
-  filterSet,
-  onFilterSetChange,
-  onApply,
-  onSave,
-}) => {
   return (
     <Box sx={{ width: '100%' }}>
       <TopToolbar>
@@ -41,13 +36,14 @@ const FilterBuilderToolbar: React.FC<FilterBuilderToolbarProps> = ({
         <CreateButton />
         <ExportButton />
       </TopToolbar>
+      <FilterChipBar filterSet={filterSet} onRemoveClause={removeClause} />
       {panelOpen && (
         <Box sx={{ px: 2, pb: 2 }}>
           <FilterBuilderPanel
             filterSet={filterSet}
-            onChange={onFilterSetChange}
-            onApply={onApply}
-            onSave={onSave}
+            onChange={updateFilterSet}
+            onApply={applyFilters}
+            onSave={saveFilters}
           />
         </Box>
       )}

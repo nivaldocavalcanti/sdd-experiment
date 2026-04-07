@@ -33,8 +33,6 @@ import {
 
 import ResetViewsButton from './ResetViewsButton';
 import FilterBuilderToolbar from './filterBuilder/FilterBuilderToolbar';
-import FilterChipBar from './filterBuilder/FilterChipBar';
-import { useFilterState } from './filterBuilder/useFilterState';
 
 export const PostIcon = BookIcon;
 
@@ -117,37 +115,14 @@ const PostPanel = () => {
 
 const tagSort = { field: 'name.en', order: 'ASC' } as const;
 
-const PostListDesktopContent = () => {
-    const {
-        filterSet,
-        panelOpen,
-        setPanelOpen,
-        updateFilterSet,
-        applyFilters,
-        saveFilters,
-        removeClause,
-    } = useFilterState();
-
-    const toolbar = (
-        <FilterBuilderToolbar
-            panelOpen={panelOpen}
-            setPanelOpen={setPanelOpen}
-            filterSet={filterSet}
-            onFilterSetChange={updateFilterSet}
-            onApply={applyFilters}
-            onSave={saveFilters}
-        />
-    );
-
-    return (
-        <List
-            filters={postFilter}
-            sort={{ field: 'published_at', order: 'DESC' }}
-            exporter={exporter}
-            actions={toolbar}
-        >
-            <FilterChipBar filterSet={filterSet} onRemoveClause={removeClause} />
-            <DataTable
+const PostListDesktop = () => (
+    <List
+        filters={postFilter}
+        sort={{ field: 'published_at', order: 'DESC' }}
+        exporter={exporter}
+        actions={<FilterBuilderToolbar />}
+    >
+        <DataTable
                 bulkActionButtons={postListBulkActions}
                 rowClick={rowClick}
                 expand={PostPanel}
@@ -221,11 +196,8 @@ const PostListDesktopContent = () => {
                     <ShowButton />
                 </DataTable.Col>
             </DataTable>
-        </List>
-    );
-};
-
-const PostListDesktop = () => <PostListDesktopContent />;
+    </List>
+);
 
 const PostList = () => {
     const isSmall = useMediaQuery<Theme>(
