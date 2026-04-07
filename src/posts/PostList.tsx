@@ -32,6 +32,7 @@ import {
 } from 'react-admin';
 
 import ResetViewsButton from './ResetViewsButton';
+import FilterBuilderToolbar from './filterBuilder/FilterBuilderToolbar';
 
 export const PostIcon = BookIcon;
 
@@ -99,15 +100,6 @@ const postListBulkActions = (
     </>
 );
 
-const postListActions = (
-    <TopToolbar>
-        <FilterButton />
-        <ColumnsButton />
-        <CreateButton />
-        <ExportButton />
-    </TopToolbar>
-);
-
 const rowClick = (_id, _resource, record) => {
     if (record.commentable) {
         return 'edit';
@@ -128,82 +120,82 @@ const PostListDesktop = () => (
         filters={postFilter}
         sort={{ field: 'published_at', order: 'DESC' }}
         exporter={exporter}
-        actions={postListActions}
+        actions={<FilterBuilderToolbar />}
     >
         <DataTable
-            bulkActionButtons={postListBulkActions}
-            rowClick={rowClick}
-            expand={PostPanel}
-            hiddenColumns={['average_note']}
-            sx={{
-                '& .hiddenOnSmallScreens': {
-                    display: {
-                        xs: 'none',
-                        lg: 'table-cell',
-                    },
-                },
-            }}
-        >
-            <DataTable.Col source="id" />
-            <DataTable.Col
-                source="title"
+                bulkActionButtons={postListBulkActions}
+                rowClick={rowClick}
+                expand={PostPanel}
+                hiddenColumns={['average_note']}
                 sx={{
-                    maxWidth: '16em',
-                    '&.MuiTableCell-body': {
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
+                    '& .hiddenOnSmallScreens': {
+                        display: {
+                            xs: 'none',
+                            lg: 'table-cell',
+                        },
                     },
                 }}
-            />
-            <DataTable.Col
-                source="published_at"
-                sortByOrder="DESC"
-                sx={{ '&.MuiTableCell-body': { fontStyle: 'italic' } }}
-                field={DateField}
-            />
-            <DataTable.Col
-                label="resources.posts.fields.nb_comments"
-                align="right"
             >
-                <ReferenceManyCount
-                    reference="comments"
-                    target="post_id"
-                    link
+                <DataTable.Col source="id" />
+                <DataTable.Col
+                    source="title"
+                    sx={{
+                        maxWidth: '16em',
+                        '&.MuiTableCell-body': {
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                        },
+                    }}
                 />
-            </DataTable.Col>
-            <DataTable.Col
-                source="commentable"
-                label="resources.posts.fields.commentable_short"
-                disableSort
-                field={BooleanField}
-            />
-            <DataTable.NumberCol source="views" sortByOrder="DESC" />
-            <DataTable.Col
-                label="Tags"
-                source="tags.name"
-                className="hiddenOnSmallScreens"
-                sx={{ minWidth: '9em' }}
-            >
-                <ReferenceArrayField
-                    source="tags"
-                    reference="tags"
-                    sort={tagSort}
+                <DataTable.Col
+                    source="published_at"
+                    sortByOrder="DESC"
+                    sx={{ '&.MuiTableCell-body': { fontStyle: 'italic' } }}
+                    field={DateField}
+                />
+                <DataTable.Col
+                    label="resources.posts.fields.nb_comments"
+                    align="right"
                 >
-                    <SingleFieldList>
-                        <ChipField clickable source="name.en" size="small" />
-                    </SingleFieldList>
-                </ReferenceArrayField>
-            </DataTable.Col>
-            <DataTable.NumberCol
-                source="average_note"
-                className="hiddenOnSmallScreens"
-            />
-            <DataTable.Col sx={{ textAlign: 'center' }}>
-                <EditButton />
-                <ShowButton />
-            </DataTable.Col>
-        </DataTable>
+                    <ReferenceManyCount
+                        reference="comments"
+                        target="post_id"
+                        link
+                    />
+                </DataTable.Col>
+                <DataTable.Col
+                    source="commentable"
+                    label="resources.posts.fields.commentable_short"
+                    disableSort
+                    field={BooleanField}
+                />
+                <DataTable.NumberCol source="views" sortByOrder="DESC" />
+                <DataTable.Col
+                    label="Tags"
+                    source="tags.name"
+                    className="hiddenOnSmallScreens"
+                    sx={{ minWidth: '9em' }}
+                >
+                    <ReferenceArrayField
+                        source="tags"
+                        reference="tags"
+                        sort={tagSort}
+                    >
+                        <SingleFieldList>
+                            <ChipField clickable source="name.en" size="small" />
+                        </SingleFieldList>
+                    </ReferenceArrayField>
+                </DataTable.Col>
+                <DataTable.NumberCol
+                    source="average_note"
+                    className="hiddenOnSmallScreens"
+                />
+                <DataTable.Col sx={{ textAlign: 'center' }}>
+                    <EditButton />
+                    <ShowButton />
+                </DataTable.Col>
+            </DataTable>
     </List>
 );
 
