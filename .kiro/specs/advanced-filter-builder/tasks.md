@@ -113,13 +113,13 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
     - Default logic operator to `AND` for new filter sets
     - _Requirements: 2.1, 2.9, 3.1, 3.2, 3.3, 5.2, 7.1_
 
-  - [-] 8.3 Write unit tests for FilterBuilderPanel
+  - [x] 8.3 Write unit tests for FilterBuilderPanel
     - Test that selecting `range` operator shows two value inputs
     - Test that changing field updates available operators
     - Test that "Add clause" appends a new empty row
     - _Requirements: 2.6, 2.7, 2.9_
 
-- [ ] 9. Implement FilterBuilderToolbar and wire into PostListDesktop
+- [-] 9. Implement FilterBuilderToolbar and wire into PostListDesktop
   - Create `src/posts/filterBuilder/FilterBuilderToolbar.tsx` extending the existing `TopToolbar` with an "Advanced Filters" toggle button that shows/hides `FilterBuilderPanel`
   - Update `src/posts/PostList.tsx` to replace `postListActions` with `FilterBuilderToolbar`, add `FilterChipBar` above `DataTable`, and pass `useFilterState` values to both components
   - _Requirements: 1.1, 1.2, 1.3, 6.1, 6.2_

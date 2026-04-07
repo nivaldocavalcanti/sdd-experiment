@@ -36,7 +36,11 @@ const FilterClauseRow: React.FC<FilterClauseRowProps> = ({ clause, onChange, onR
   };
 
   const inputType =
-    fieldDef.type === 'numeric' ? 'number' : fieldDef.type === 'date' ? 'date' : 'text';
+    fieldDef.type === 'numeric' && clause.operator === 'range'
+      ? 'number'
+      : fieldDef.type === 'date'
+      ? 'date'
+      : 'text';
 
   return (
     <Box display="flex" alignItems="center" gap={1} flexWrap="wrap">

@@ -42,8 +42,11 @@ const FilterBuilderPanel: React.FC<FilterBuilderPanelProps> = ({
 
   const handleAddClause = () => {
     const firstField = FIELD_DEFINITIONS[0];
+    const id = typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : Math.random().toString(36).slice(2);
     const newClause: FilterClause = {
-      id: crypto.randomUUID(),
+      id,
       field: firstField.name,
       operator: firstField.supportedOperators[0],
       value: '',
