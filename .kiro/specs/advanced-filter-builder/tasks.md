@@ -124,7 +124,7 @@ Implement the multi-clause filter builder for the Posts screen in TypeScript usi
   - Update `src/posts/PostList.tsx` to replace `postListActions` with `FilterBuilderToolbar`, add `FilterChipBar` above `DataTable`, and pass `useFilterState` values to both components
   - _Requirements: 1.1, 1.2, 1.3, 6.1, 6.2_
 
-- [ ] 10. Checkpoint — Ensure all tests pass
+- [x] 10. Checkpoint — Ensure all tests pass
   - Run the full test suite and confirm all passing; ask the user if questions arise.
 
 ## Notes
