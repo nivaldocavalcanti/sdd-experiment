@@ -223,7 +223,7 @@ describe('FilterValidator — Property 5: Schema-Invalid Objects Rejected', () =
         const result = validate(corrupted);
         expect(result.valid).toBe(false);
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });

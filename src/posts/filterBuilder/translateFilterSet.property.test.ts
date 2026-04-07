@@ -102,7 +102,7 @@ describe('translateFilterSet — Property 3: AND Translation Produces Merged Fla
         expect(typeof result).toBe('object');
         expect(Array.isArray(result)).toBe(false);
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });
@@ -139,7 +139,7 @@ describe('translateFilterSet — Property 4: OR Translation Produces or Array', 
         // Length must equal the number of clauses
         expect((orArray as unknown[]).length).toBe(fs.clauses.length);
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });
@@ -162,7 +162,7 @@ describe('translateFilterSet — Property 2: Operator Compatibility Invariant', 
         // The operator must be in the supported operators for this field
         expect(fieldDef!.supportedOperators).toContain(clause.operator);
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });

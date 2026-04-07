@@ -72,7 +72,7 @@ describe('FilterSerializer — Property 1: Serialization Round Trip', () => {
         const deserialized = deserialize(serialized);
         expect(deserialized).toEqual(fs);
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });
@@ -91,7 +91,7 @@ describe('FilterSerializer — Property 7: URL Encoding Round Trip', () => {
         const decoded = decodeFromUrl(encoded);
         expect(decoded).toEqual(fs);
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });

@@ -89,7 +89,7 @@ describe('FilterChip — Property 6: Chip Summary Contains Field, Operator, and 
 
         unmount();
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });

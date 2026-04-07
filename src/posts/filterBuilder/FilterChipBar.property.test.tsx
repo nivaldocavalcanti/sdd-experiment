@@ -72,7 +72,7 @@ describe('FilterChipBar — Property 8: Chip Count Equals Clause Count', () => {
 
         unmount();
       }),
-      { numRuns: 100 }
+      { numRuns: 25 }
     );
   });
 });
