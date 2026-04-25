@@ -78,6 +78,34 @@ export const AdvancedFilterBuilder = ({ open, onClose }: { open: boolean; onClos
         onClose();
     };
 
+    const [savedFilters, setSavedFilters] = useState<Record<string, AdvancedFilterState>>({});
+    const [filterName, setFilterName] = useState('');
+
+    useEffect(() => {
+        const saved = localStorage.getItem('posts_advanced_filters');
+        if (saved) {
+            setSavedFilters(JSON.parse(saved));
+        }
+    }, []);
+
+    const handleSave = () => {
+        if (!filterName) return;
+        const newSaved = { ...savedFilters, [filterName]: state };
+        setSavedFilters(newSaved);
+        localStorage.setItem('posts_advanced_filters', JSON.stringify(newSaved));
+        setFilterName('');
+    };
+
+    const handleLoad = (name: string) => {
+        setState(savedFilters[name]);
+    };
+
+    const handleDeleteSaved = (name: string) => {
+        const { [name]: _, ...rest } = savedFilters;
+        setSavedFilters(rest);
+        localStorage.setItem('posts_advanced_filters', JSON.stringify(rest));
+    };
+
     const handleClear = () => {
         const { _advanced, ...rest } = filterValues;
         setFilters(rest, undefined);
@@ -90,6 +118,23 @@ export const AdvancedFilterBuilder = ({ open, onClose }: { open: boolean; onClos
             <DialogTitle>Advanced Filter Builder</DialogTitle>
             <DialogContent>
                 <Stack spacing={2} sx={{ mt: 1 }}>
+                    {Object.keys(savedFilters).length > 0 && (
+                        <Box>
+                            <Typography variant="subtitle2">Saved Filters:</Typography>
+                            <Stack direction="row" spacing={1} flexWrap="wrap" sx={{ mt: 1 }}>
+                                {Object.keys(savedFilters).map(name => (
+                                    <Chip
+                                        key={name}
+                                        label={name}
+                                        onClick={() => handleLoad(name)}
+                                        onDelete={() => handleDeleteSaved(name)}
+                                        size="small"
+                                    />
+                                ))}
+                            </Stack>
+                        </Box>
+                    )}
+
                     <Stack direction="row" alignItems="center" spacing={2}>
                         <Typography>Match</Typography>
                         <Select
@@ -144,6 +189,16 @@ export const AdvancedFilterBuilder = ({ open, onClose }: { open: boolean; onClos
                 </Stack>
             </DialogContent>
             <DialogActions>
+                <TextField
+                    size="small"
+                    placeholder="Filter name"
+                    value={filterName}
+                    onChange={e => setFilterName(e.target.value)}
+                    sx={{ mr: 'auto', ml: 2, width: 200 }}
+                />
+                <Button onClick={handleSave} disabled={!filterName || state.clauses.length === 0}>
+                    Save Filter
+                </Button>
                 <Button onClick={handleClear}>Clear All</Button>
                 <Button onClick={onClose}>Cancel</Button>
                 <Button onClick={handleApply} variant="contained" color="primary">

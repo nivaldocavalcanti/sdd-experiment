@@ -21,9 +21,9 @@
 ## 4. Persistence & URL Sync
 
 - [x] 4.1 Implement serialization logic to sync `_advanced` state with react-admin filter parameters.
-- [ ] 4.2 Implement "Save Filter" functionality using `localStorage`.
-- [ ] 4.3 Implement "Saved Filters" selection menu to restore configurations from `localStorage`.
-- [ ] 4.4 Add error handling and fallback logic for invalid stored/URL state.
+- [x] 4.2 Implement "Save Filter" functionality using `localStorage`.
+- [x] 4.3 Implement "Saved Filters" selection menu to restore configurations from `localStorage`.
+- [x] 4.4 Add error handling and fallback logic for invalid stored/URL state.
 
 ## 5. Testing & Validation
 
