@@ -32,6 +32,7 @@ import {
 } from 'react-admin';
 
 import ResetViewsButton from './ResetViewsButton';
+import { AdvancedFilterButton } from './AdvancedFilterButton';
 
 export const PostIcon = BookIcon;
 
@@ -69,6 +70,7 @@ const exporter = posts => {
 const postListMobileActions = (
     <TopToolbar>
         <FilterButton />
+        <AdvancedFilterButton />
         <CreateButton />
         <ExportButton />
     </TopToolbar>
@@ -102,6 +104,7 @@ const postListBulkActions = (
 const postListActions = (
     <TopToolbar>
         <FilterButton />
+        <AdvancedFilterButton />
         <ColumnsButton />
         <CreateButton />
         <ExportButton />
