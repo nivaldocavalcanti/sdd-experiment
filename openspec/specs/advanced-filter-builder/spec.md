@@ -47,6 +47,17 @@ The system SHALL convert filter builder rules into query parameters compatible w
 - **WHEN** filters are applied
 - **THEN** the system SHALL trigger a data fetch with the mapped filter parameters
 
+### Requirement: Save and Load Configurations
+The system SHALL allow users to save and load named filter configurations.
+
+#### Scenario: Save a Filter Configuration
+- **WHEN** the user enters a name and clicks "Save Filter" in the builder
+- **THEN** the system SHALL store the configuration in `localStorage`
+
+#### Scenario: Load a Saved Configuration
+- **WHEN** the user clicks a saved filter chip in the builder
+- **THEN** the system SHALL restore the clauses and logic from that configuration
+
 ### Requirement: Error Handling
 The system SHALL handle invalid or corrupted filter state gracefully.
 
