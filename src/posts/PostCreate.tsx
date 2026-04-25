@@ -201,7 +201,7 @@ const DependantInput = ({
     children,
 }: {
     dependency: string;
-    children: JSX.Element;
+    children: React.ReactNode;
 }) => {
     const dependencyValue = useWatch({ name: dependency });
 
