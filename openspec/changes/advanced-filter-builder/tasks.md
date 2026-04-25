@@ -1,15 +1,15 @@
 ## 1. Data Provider Enhancement
 
 - [x] 1.1 Create `applyAdvancedFilters` utility to handle structured `_advanced` filter logic (AND/OR, operators).
-- [ ] 1.2 Update `src/dataProvider.tsx` to intercept `_advanced` filter key and apply custom filtering.
+- [x] 1.2 Update `src/dataProvider.tsx` to intercept `_advanced` filter key and apply custom filtering.
 - [ ] 1.3 Add unit tests for `applyAdvancedFilters` utility.
 
 ## 2. Advanced Filter Builder UI
 
-- [ ] 2.1 Create `AdvancedFilterBuilder` component with state management for multiple clauses.
-- [ ] 2.2 Implement row-based UI for adding, removing, and editing filter clauses.
-- [ ] 2.3 Implement field, operator, and value selection controls.
-- [ ] 2.4 Add "Apply" and "Clear" actions to the builder UI.
+- [x] 2.1 Create `AdvancedFilterBuilder` component with state management for multiple clauses.
+- [x] 2.2 Implement row-based UI for adding, removing, and editing filter clauses.
+- [x] 2.3 Implement field, operator, and value selection controls.
+- [x] 2.4 Add "Apply" and "Clear" actions to the builder UI.
 
 ## 3. Integration with Posts List
 
