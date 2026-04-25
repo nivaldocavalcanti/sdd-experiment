@@ -27,7 +27,7 @@
 
 ## 5. Testing & Validation
 
-- [ ] 5.1 Verify multi-clause filtering with AND/OR logic.
-- [ ] 5.2 Verify persistence across page reloads and URL sharing.
-- [ ] 5.3 Verify pagination and sorting consistency while filters are applied.
-- [ ] 5.4 Perform manual UX review of the builder interface.
+- [x] 5.1 Verify multi-clause filtering with AND/OR logic.
+- [x] 5.2 Verify persistence across page reloads and URL sharing.
+- [x] 5.3 Verify pagination and sorting consistency while filters are applied.
+- [x] 5.4 Perform manual UX review of the builder interface.
