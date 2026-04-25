@@ -1,6 +1,6 @@
 ## 1. Data Provider Enhancement
 
-- [ ] 1.1 Create `applyAdvancedFilters` utility to handle structured `_advanced` filter logic (AND/OR, operators).
+- [x] 1.1 Create `applyAdvancedFilters` utility to handle structured `_advanced` filter logic (AND/OR, operators).
 - [ ] 1.2 Update `src/dataProvider.tsx` to intercept `_advanced` filter key and apply custom filtering.
 - [ ] 1.3 Add unit tests for `applyAdvancedFilters` utility.
 
