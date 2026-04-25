@@ -13,7 +13,7 @@
 
 ## 3. Integration with Posts List
 
-- [ ] 3.1 Create `AdvancedFilterButton` to toggle the builder UI.
+- [x] 3.1 Create `AdvancedFilterButton` to toggle the builder UI.
 - [ ] 3.2 Update `src/posts/PostList.tsx` to include the `AdvancedFilterButton` in the toolbar.
 - [ ] 3.3 Implement `AdvancedFilterChips` to display active builder state as removable chips.
 - [ ] 3.4 Ensure standard filters and advanced filters can coexist.
