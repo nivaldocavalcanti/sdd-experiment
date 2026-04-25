@@ -14,13 +14,13 @@
 ## 3. Integration with Posts List
 
 - [x] 3.1 Create `AdvancedFilterButton` to toggle the builder UI.
-- [ ] 3.2 Update `src/posts/PostList.tsx` to include the `AdvancedFilterButton` in the toolbar.
-- [ ] 3.3 Implement `AdvancedFilterChips` to display active builder state as removable chips.
-- [ ] 3.4 Ensure standard filters and advanced filters can coexist.
+- [x] 3.2 Update `src/posts/PostList.tsx` to include the `AdvancedFilterButton` in the toolbar.
+- [x] 3.3 Implement `AdvancedFilterChips` to display active builder state as removable chips.
+- [x] 3.4 Ensure standard filters and advanced filters can coexist.
 
 ## 4. Persistence & URL Sync
 
-- [ ] 4.1 Implement serialization logic to sync `_advanced` state with react-admin filter parameters.
+- [x] 4.1 Implement serialization logic to sync `_advanced` state with react-admin filter parameters.
 - [ ] 4.2 Implement "Save Filter" functionality using `localStorage`.
 - [ ] 4.3 Implement "Saved Filters" selection menu to restore configurations from `localStorage`.
 - [ ] 4.4 Add error handling and fallback logic for invalid stored/URL state.

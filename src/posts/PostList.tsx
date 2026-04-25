@@ -33,6 +33,7 @@ import {
 
 import ResetViewsButton from './ResetViewsButton';
 import { AdvancedFilterButton } from './AdvancedFilterButton';
+import { AdvancedFilterChips } from './AdvancedFilterChips';
 
 export const PostIcon = BookIcon;
 
@@ -83,6 +84,7 @@ const PostListMobile = () => (
         exporter={exporter}
         actions={postListMobileActions}
     >
+        <AdvancedFilterChips />
         <SimpleList
             primaryText={record => record.title}
             secondaryText={record => `${record.views} views`}
@@ -133,6 +135,7 @@ const PostListDesktop = () => (
         exporter={exporter}
         actions={postListActions}
     >
+        <AdvancedFilterChips />
         <DataTable
             bulkActionButtons={postListBulkActions}
             rowClick={rowClick}
