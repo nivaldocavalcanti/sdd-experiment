@@ -5,6 +5,8 @@ import addUploadFeature from './addUploadFeature';
 import { queryClient } from './queryClient';
 import data from './data';
 
+import { applyAdvancedFilters } from './applyAdvancedFilters';
+
 const defaultDataProvider = fakeRestProvider(data, true, 300);
 
 const dataProvider = withLifecycleCallbacks(defaultDataProvider, [
@@ -45,6 +47,31 @@ const addTagsSearchSupport = (dataProvider: DataProvider) => ({
                     meta,
                 }));
         }
+
+        if (params.filter && params.filter._advanced) {
+            const advancedFilter = typeof params.filter._advanced === 'string' 
+                ? JSON.parse(params.filter._advanced) 
+                : params.filter._advanced;
+            
+            const { _advanced, ...restFilter } = params.filter;
+            
+            return dataProvider.getList(resource, {
+                ...params,
+                filter: item => {
+                    // Combine standard filters (AND) with advanced filters
+                    const matchesStandard = Object.keys(restFilter).every(key => {
+                        const val = get(item, key);
+                        return val == restFilter[key];
+                    });
+                    
+                    if (!matchesStandard) return false;
+                    
+                    const filteredData = applyAdvancedFilters([item], advancedFilter);
+                    return filteredData.length > 0;
+                }
+            });
+        }
+
         if (resource === 'tags') {
             const matchSearchFilter = Object.keys(params.filter).find(key =>
                 key.endsWith('_q')
