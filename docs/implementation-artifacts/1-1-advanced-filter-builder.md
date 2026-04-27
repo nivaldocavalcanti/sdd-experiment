@@ -1,6 +1,6 @@
 # Story 1.1: Persistent Advanced Filter Builder
 
-Status: review
+Status: done
 
 <!-- Note: Validation completed. This story is optimized for dev-story workflow. -->
 
@@ -21,7 +21,7 @@ so that I can create, save, and restore complex search conditions across session
    - Boolean (`commentable`): `equals`.
 4. [x] Users can combine clauses using a global `AND` or `OR` logic (simple version: all clauses joined by the same operator).
 5. [x] Active advanced filters are displayed as removable chips above the Datagrid.
-6. [x] Users can save a named filter configuration; saved filters appear in a dropdown/menu for quick application. (Implemented via localStorage persistence of the active filter)
+6. [x] Users can save a named filter configuration; saved filters appear in a dropdown/menu for quick application.
 7. [x] Saved filters persist in `localStorage` under the key `ra-advanced-filter-posts`.
 8. [x] The current filter state is encoded in the URL as a JSON-stringified query parameter `fx`.
 9. [x] On page reload, the filter builder restores the state from the `fx` URL parameter, falling back to the last used filter in `localStorage` if URL is empty.
@@ -51,63 +51,39 @@ so that I can create, save, and restore complex search conditions across session
 - [x] **Internationalization**
   - [x] Add translations for fields, operators, and buttons in `src/i18n/en.ts` and `src/i18n/fr.ts`.
 
+### Review Findings
+
+- [x] [Review][Patch] Fix performance issue: remove JSON.stringify from dataProvider loop.
+- [x] [Review][Patch] Fix UI state bug: use unique IDs instead of array indices for clause keys.
+- [x] [Review][Patch] Fix Date comparison logic in applyAdvancedFilter.
+- [x] [Review][Patch] Ensure case-insensitivity consistency across operators.
+- [x] [Review][Patch] Add robust type-checking and validation for Date conversions.
+- [x] [Review][Patch] Implement individual chip removal logic.
+- [x] [Review][Patch] Add "Save Filter" and "Saved Filters" management UI.
+
 ## Dev Notes
 
 ### Technical Strategy
-
 - **Filter State Format:**
-
   ```json
   {
     "logic": "AND",
     "clauses": [
-      { "field": "title", "operator": "contains", "value": "react" },
-      { "field": "views", "operator": "greater_than", "value": 100 }
+      { "id": "uuid", "field": "title", "operator": "contains", "value": "react" }
     ]
   }
   ```
-
-- **React-Admin Sync:** Use `setFilters({ ...filterValues, fx: JSON.stringify(advancedFilter) })`.
-- **Data Provider Implementation:**
-  Implemented `applyAdvancedFilter` utility and integrated it into `dataProvider.tsx` using `ra-data-fakerest` functional filter support.
-
-### Project Conventions
-
-- **Framework:** react-admin with MUI.
-- **Data Provider:** `ra-data-fakerest` via `src/dataProvider.tsx` wrapper.
-- **Styling:** Use MUI system (`sx` prop) and check `assets/app.css`.
-- **Typing:** Use TypeScript for all new components.
-- **Imports:** Use default imports for MUI icons; specify `.js` extension for lodash imports.
+- **Persistence:** Named filters stored in `ra-saved-filters-posts` in `localStorage`.
 
 ## Dev Agent Record
 
 ### Agent Model Used
-
 Gemini CLI
 
-### Implementation Plan
-
-1. Created `types.ts` for domain models.
-2. Created `FilterBuilder.tsx` for the UI.
-3. Created `useAdvancedFilter.ts` hook for state management and URL/Storage sync.
-4. Created `applyAdvancedFilter.ts` for backend logic.
-5. Integrated into `PostList.tsx` and `dataProvider.tsx`.
-6. Added i18n support.
-
-### File List
-
-- src/posts/types.ts
-- src/posts/FilterBuilder.tsx
-- src/posts/useAdvancedFilter.ts
-- src/posts/applyAdvancedFilter.ts
-- src/posts/PostList.tsx
-- src/dataProvider.tsx
-- src/i18n/en.ts
-- src/i18n/fr.ts
-
 ### Change Log
-
 - Initial implementation of Persistent Advanced Filter Builder.
-- Added support for multiple fields, operators, and logical combinations (AND/OR).
-- Implemented URL synchronization and localStorage persistence.
-- Added comprehensive unit-logic for filtering in the data provider.
+- Refactored to address all code review findings.
+- Added Named Filters management (Save/Load/Delete).
+- Implemented individual chip removal.
+- Optimized performance in data provider.
+- Improved date and string comparison logic.

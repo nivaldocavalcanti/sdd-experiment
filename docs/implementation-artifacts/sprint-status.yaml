@@ -4,7 +4,7 @@ project_name: sdd-experiment
 last_updated: 2026-04-27
 
 development_status:
-  1-1-advanced-filter-builder: review
+  1-1-advanced-filter-builder: done
 
 # Status Definitions:
 # backlog: Identified but not yet analyzed
