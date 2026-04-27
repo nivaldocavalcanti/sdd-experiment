@@ -2,7 +2,7 @@
 
 Status: ready-for-dev
 
-<!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
+<!-- Note: Validation completed. This story is optimized for dev-story workflow. -->
 
 ## Story
 
@@ -12,58 +12,81 @@ so that I can create, save, and restore complex search conditions across session
 
 ## Acceptance Criteria
 
-1. The advanced filter builder is available on the Posts screen.
-2. Users can add multiple filter clauses with fields such as status, date, and text.
-3. Supported operators include `equals`, `contains`, and `range` for dates or numeric values.
-4. Users can combine clauses using `AND` and `OR`.
-5. Active filters are displayed as removable chips.
-6. Users can save a filter configuration with a “Save filter” button.
-7. Saved filters persist in `localStorage`.
-8. Saved filter state is encoded in the URL as query parameters.
-9. On page reload, the filter builder restores the last active filter set automatically from URL or local storage.
-10. Filter rules are converted into backend query parameters compatible with the data provider.
+1. The advanced filter builder is available on the Posts screen, toggled via an "Advanced Filter" button in the toolbar.
+2. Users can add multiple filter clauses with fields: `title`, `views`, `published_at`, `commentable`.
+3. Supported operators:
+   - String (`title`): `contains`, `equals`, `starts_with`.
+   - Number (`views`): `equals`, `greater_than`, `less_than`.
+   - Date (`published_at`): `equals`, `before`, `after`.
+   - Boolean (`commentable`): `equals`.
+4. Users can combine clauses using a global `AND` or `OR` logic (simple version: all clauses joined by the same operator).
+5. Active advanced filters are displayed as removable chips above the Datagrid.
+6. Users can save a named filter configuration; saved filters appear in a dropdown/menu for quick application.
+7. Saved filters persist in `localStorage` under the key `ra-advanced-filter-posts`.
+8. The current filter state is encoded in the URL as a JSON-stringified query parameter `fx`.
+9. On page reload, the filter builder restores the state from the `fx` URL parameter, falling back to the last used filter in `localStorage` if URL is empty.
+10. Filter rules are converted into a filter function for `ra-data-fakerest` in the `dataProvider`.
 11. Pagination and sorting continue to work correctly when filters are applied.
 
 ## Tasks / Subtasks
 
-- [ ] Implement UI for Filter Builder row (Field, Operator, Value) (AC: 1, 2, 3)
-  - [ ] Create `FilterClause` component for single row.
-  - [ ] Implement dropdowns for fields and operators based on field type.
-- [ ] Implement Logical Combination logic (AND/OR) (AC: 4)
-  - [ ] Allow grouping or sequential combination of clauses.
-- [ ] Integrate Filter Builder into Posts screen (AC: 1)
-  - [ ] Add builder toggle/trigger in `PostList.tsx`.
-- [ ] Implement active filter chips display and removal (AC: 5)
-  - [ ] Use `react-admin` or MUI `Chip` components above the datagrid.
-- [ ] Implement "Save filter" button and localStorage persistence (AC: 6, 7)
-  - [ ] Create a `usePersistentFilters` hook or similar.
-- [ ] Implement URL synchronization for filter state (AC: 8, 9)
-  - [ ] Sync state with `react-router-dom` search params.
-- [ ] Map builder rules to data provider query parameters (AC: 10)
-  - [ ] Update `src/dataProvider.tsx` if necessary to handle complex filter objects or convert them to standard react-admin filter format.
-- [ ] Verify pagination/sorting compatibility (AC: 11)
-- [ ] Handle error scenarios
-  - [ ] Fallback to safe default if state is corrupted.
-  - [ ] Inform user if localStorage is unavailable.
+- [ ] **Define Filter Types and Schema**
+  - [ ] Create `src/posts/types.ts` with interfaces for `FilterClause` and `AdvancedFilterState`.
+- [ ] **Implement UI Components**
+  - [ ] Create `src/posts/FilterBuilder.tsx` containing the builder UI (MUI based).
+  - [ ] Create `FilterClause` row component with Field, Operator, and Value inputs.
+  - [ ] Implement "Add Clause" and "Clear All" actions.
+- [ ] **Integrate into PostList**
+  - [ ] Add "Advanced Filter" toggle button to `postListActions` in `src/posts/PostList.tsx`.
+  - [ ] Display the `FilterBuilder` when toggled (above the list).
+  - [ ] Display active filters as `Chip` components with delete icons.
+- [ ] **Implement State Management & URL Sync**
+  - [ ] Use `useListContext` to sync the `fx` parameter with `react-admin`'s filter state.
+  - [ ] Implement a custom hook `useAdvancedFilter` to handle JSON serialization/deserialization.
+- [ ] **Implement Persistence**
+  - [ ] Save/Load named filters to/from `localStorage`.
+- [ ] **Update Data Provider**
+  - [ ] Modify `src/dataProvider.tsx` to detect the `fx` filter parameter.
+  - [ ] Implement a converter that transforms the `fx` JSON into a filter function compatible with `ra-data-fakerest`.
+- [ ] **Internationalization**
+  - [ ] Add translations for fields, operators, and buttons in `src/i18n/en.ts` and `src/i18n/fr.ts`.
 
 ## Dev Notes
 
+### Technical Strategy
+
+- **Filter State Format:**
+
+  ```json
+  {
+    "logic": "AND",
+    "clauses": [
+      { "field": "title", "operator": "contains", "value": "react" },
+      { "field": "views", "operator": "greater_than", "value": 100 }
+    ]
+  }
+  ```
+
+- **React-Admin Sync:** Use `setFilters({ ...filterValues, fx: JSON.stringify(advancedFilter) })`.
+- **Data Provider Implementation:**
+  In `src/dataProvider.tsx`, inside `getList`:
+
+  ```typescript
+  if (params.filter.fx) {
+      const advancedFilter = JSON.parse(params.filter.fx);
+      params.filter = (item) => {
+          // implementation of the logic based on advancedFilter
+      };
+  }
+  ```
+
+### Project Conventions
+
 - **Framework:** react-admin with MUI.
 - **Data Provider:** `ra-data-fakerest` via `src/dataProvider.tsx` wrapper.
-- **Styling:** Use MUI system and check `assets/app.css`.
+- **Styling:** Use MUI system (`sx` prop) and check `assets/app.css`.
 - **Typing:** Use TypeScript for all new components.
 - **Imports:** Use default imports for MUI icons; specify `.js` extension for lodash imports.
-
-### Project Structure Notes
-
-- Resource: `posts` located in `src/posts/`.
-- Layout: Custom layout in `src/Layout.tsx`.
-- Data Provider: Logic for backend query mapping should ideally reside in `src/dataProvider.tsx` or a dedicated utility.
-
-### References
-
-- User Story Source: [Source: docs/advanced-filter-builder-user-story.md]
-- Project Conventions: [Source: GEMINI.md]
 
 ## Dev Agent Record
 
@@ -71,11 +94,11 @@ so that I can create, save, and restore complex search conditions across session
 
 Gemini CLI
 
-### Debug Log References
-
-### Completion Notes List
-
 ### File List
+
 - src/posts/PostList.tsx
 - src/dataProvider.tsx
 - src/posts/FilterBuilder.tsx (new)
+- src/posts/types.ts (new)
+- src/i18n/en.ts
+- src/i18n/fr.ts
