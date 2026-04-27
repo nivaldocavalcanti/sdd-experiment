@@ -167,25 +167,18 @@ const ActiveFilterChips = () => {
     );
 };
 
-const PostListDesktopContent = () => {
-    const [showBuilder, setShowBuilder] = React.useState(false);
+const PostListFilterManager = ({ showBuilder, setShowBuilder }: { showBuilder: boolean, setShowBuilder: (show: boolean) => void }) => {
     const { advancedFilter, updateFilter, clearFilter } = useAdvancedFilter();
 
     const handleUpdateFilter = (newState) => {
         updateFilter(newState);
-        // Automatically close builder when all clauses are removed
         if (newState.clauses.length === 0) {
             setShowBuilder(false);
         }
     };
 
     return (
-        <List
-            filters={postFilter}
-            sort={{ field: 'published_at', order: 'DESC' }}
-            exporter={exporter}
-            actions={postListActions({ toggleFilter: () => setShowBuilder(!showBuilder) })}
-        >
+        <>
             {showBuilder && (
                 <FilterBuilder
                     state={advancedFilter}
@@ -197,6 +190,21 @@ const PostListDesktopContent = () => {
                 />
             )}
             <ActiveFilterChips />
+        </>
+    );
+};
+
+const PostListDesktopContent = () => {
+    const [showBuilder, setShowBuilder] = React.useState(false);
+
+    return (
+        <List
+            filters={postFilter}
+            sort={{ field: 'published_at', order: 'DESC' }}
+            exporter={exporter}
+            actions={postListActions({ toggleFilter: () => setShowBuilder(!showBuilder) })}
+        >
+            <PostListFilterManager showBuilder={showBuilder} setShowBuilder={setShowBuilder} />
             <DataTable
                 bulkActionButtons={postListBulkActions}
                 rowClick={rowClick}
