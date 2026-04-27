@@ -89,6 +89,22 @@ export const messages = {
             save_and_show: 'Save and Show',
         },
     },
+    advanced_filter: {
+        title: 'Advanced Filter',
+        toggle_button: 'Advanced Filter',
+        add_clause: 'Add Clause',
+        clear_all: 'Clear All',
+        active_label: 'Advanced Filters',
+        operators: {
+            contains: 'contains',
+            equals: 'equals',
+            starts_with: 'starts with',
+            greater_than: 'greater than',
+            less_than: 'less than',
+            before: 'before',
+            after: 'after',
+        },
+    },
 };
 
 export default messages;

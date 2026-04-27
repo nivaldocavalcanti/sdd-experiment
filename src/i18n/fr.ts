@@ -108,4 +108,20 @@ export default {
             security: 'Sécurité',
         },
     },
+    advanced_filter: {
+        title: 'Filtre Avancé',
+        toggle_button: 'Filtre Avancé',
+        add_clause: 'Ajouter une clause',
+        clear_all: 'Tout effacer',
+        active_label: 'Filtres avancés',
+        operators: {
+            contains: 'contient',
+            equals: 'égal à',
+            starts_with: 'commence par',
+            greater_than: 'supérieur à',
+            less_than: 'inférieur à',
+            before: 'avant le',
+            after: 'après le',
+        },
+    },
 };
