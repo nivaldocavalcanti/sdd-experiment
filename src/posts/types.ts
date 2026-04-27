@@ -8,6 +8,7 @@ export type FilterOperator =
     | 'after';
 
 export interface FilterClause {
+    id: string;
     field: string;
     operator: FilterOperator;
     value: any;
