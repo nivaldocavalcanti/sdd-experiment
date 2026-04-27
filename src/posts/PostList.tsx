@@ -28,7 +28,6 @@ import {
     SingleFieldList,
     TextInput,
     TopToolbar,
-    useListContext,
     useRecordContext,
     useTranslate,
 } from 'react-admin';
@@ -143,7 +142,7 @@ const PostPanel = () => {
 const tagSort = { field: 'name.en', order: 'ASC' } as const;
 
 const ActiveFilterChips = () => {
-    const { advancedFilter, clearFilter } = useAdvancedFilter();
+    const { advancedFilter, clearFilter, removeClause } = useAdvancedFilter();
     const translate = useTranslate();
 
     if (!advancedFilter.clauses.length) return null;
@@ -156,11 +155,12 @@ const ActiveFilterChips = () => {
                 color="primary"
                 variant="outlined"
             />
-            {advancedFilter.clauses.map((clause, index) => (
+            {advancedFilter.clauses.map((clause) => (
                 <Chip
-                    key={index}
+                    key={clause.id}
                     size="small"
                     label={`${translate('resources.posts.fields.' + clause.field, { defaultValue: clause.field })} ${translate('advanced_filter.operators.' + clause.operator, { defaultValue: clause.operator })} ${clause.value}`}
+                    onDelete={() => removeClause(clause.id)}
                 />
             ))}
         </Box>
@@ -170,6 +170,14 @@ const ActiveFilterChips = () => {
 const PostListDesktopContent = () => {
     const [showBuilder, setShowBuilder] = React.useState(false);
     const { advancedFilter, updateFilter, clearFilter } = useAdvancedFilter();
+
+    const handleUpdateFilter = (newState) => {
+        updateFilter(newState);
+        // Automatically close builder when all clauses are removed
+        if (newState.clauses.length === 0) {
+            setShowBuilder(false);
+        }
+    };
 
     return (
         <List
@@ -181,8 +189,11 @@ const PostListDesktopContent = () => {
             {showBuilder && (
                 <FilterBuilder
                     state={advancedFilter}
-                    onChange={updateFilter}
-                    onClear={clearFilter}
+                    onChange={handleUpdateFilter}
+                    onClear={() => {
+                        clearFilter();
+                        setShowBuilder(false);
+                    }}
                 />
             )}
             <ActiveFilterChips />
@@ -265,7 +276,6 @@ const PostListDesktopContent = () => {
 }
 
 const PostListDesktop = () => <PostListDesktopContent />;
-
 
 const PostList = () => {
     const isSmall = useMediaQuery<Theme>(
