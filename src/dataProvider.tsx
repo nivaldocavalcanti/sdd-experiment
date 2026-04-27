@@ -4,6 +4,7 @@ import get from 'lodash/get.js';
 import addUploadFeature from './addUploadFeature';
 import { queryClient } from './queryClient';
 import data from './data';
+import { applyAdvancedFilter } from './posts/applyAdvancedFilter';
 
 const defaultDataProvider = fakeRestProvider(data, true, 300);
 
@@ -27,9 +28,34 @@ const dataProvider = withLifecycleCallbacks(defaultDataProvider, [
     },
 ]);
 
-const addTagsSearchSupport = (dataProvider: DataProvider) => ({
+const addAdvancedFilterSupport = (dataProvider: DataProvider) => ({
     ...dataProvider,
     getList: (resource, params) => {
+        if (resource === 'posts' && params.filter && params.filter.fx) {
+            try {
+                const advancedFilter = JSON.parse(params.filter.fx);
+                const { fx, ...otherFilters } = params.filter;
+
+                return dataProvider.getList(resource, {
+                    ...params,
+                    filter: (item) => {
+                        // Check standard filters first (simple implementation)
+                        const matchesStandard = Object.keys(otherFilters).every(key => {
+                            if (key === 'q') {
+                                return JSON.stringify(item).toLowerCase().includes(otherFilters.q.toLowerCase());
+                            }
+                            return item[key] == otherFilters[key];
+                        });
+
+                        if (!matchesStandard) return false;
+
+                        return applyAdvancedFilter(item, advancedFilter);
+                    }
+                });
+            } catch (e) {
+                console.error('Advanced filter parsing failed', e);
+            }
+        }
         if (resource === 'comments') {
             // partial pagination
             return dataProvider
@@ -79,7 +105,7 @@ const addTagsSearchSupport = (dataProvider: DataProvider) => ({
 });
 
 const uploadCapableDataProvider = addUploadFeature(
-    addTagsSearchSupport(dataProvider)
+    addAdvancedFilterSupport(dataProvider)
 );
 
 const sometimesFailsDataProvider = new Proxy(uploadCapableDataProvider, {
