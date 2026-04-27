@@ -114,6 +114,9 @@ export default {
         add_clause: 'Ajouter une clause',
         clear_all: 'Tout effacer',
         active_label: 'Filtres avancés',
+        filter_name: 'Nom du filtre',
+        save_filter: 'Enregistrer',
+        saved_filters: 'Filtres enregistrés',
         operators: {
             contains: 'contient',
             equals: 'égal à',

@@ -95,6 +95,9 @@ export const messages = {
         add_clause: 'Add Clause',
         clear_all: 'Clear All',
         active_label: 'Advanced Filters',
+        filter_name: 'Filter Name',
+        save_filter: 'Save',
+        saved_filters: 'Saved Filters',
         operators: {
             contains: 'contains',
             equals: 'equals',
