@@ -34,20 +34,19 @@ const addAdvancedFilterSupport = (dataProvider: DataProvider) => ({
         if (resource === 'posts' && params.filter && params.filter.fx) {
             try {
                 const advancedFilter = JSON.parse(params.filter.fx);
-                const { fx, ...otherFilters } = params.filter;
+                const { fx, q, ..._otherFilters } = params.filter;
 
                 return dataProvider.getList(resource, {
                     ...params,
                     filter: (item) => {
-                        // Check standard filters first (simple implementation)
-                        const matchesStandard = Object.keys(otherFilters).every(key => {
-                            if (key === 'q') {
-                                return JSON.stringify(item).toLowerCase().includes(otherFilters.q.toLowerCase());
-                            }
-                            return item[key] == otherFilters[key];
-                        });
-
-                        if (!matchesStandard) return false;
+                        // Strict Separation: only check search 'q' if present
+                        if (q) {
+                            const searchStr = q.toLowerCase();
+                            const matchesQ = Object.values(item).some(v => 
+                                String(v).toLowerCase().includes(searchStr)
+                            );
+                            if (!matchesQ) return false;
+                        }
 
                         return applyAdvancedFilter(item, advancedFilter);
                     }
